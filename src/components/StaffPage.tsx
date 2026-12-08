@@ -36,7 +36,6 @@ const FLOW_STEPS = [
 ] as const
 
 const CRITERIA = [
-  { name: 'テーマ適合', note: 'フォトコンテストのテーマに沿った内容であるか' },
   { name: '魅力・かわいさ', note: '被写体の魅力やかわいさが伝わるか' },
   { name: '構図・撮影', note: '構図、明るさ、撮影の工夫が見られるか' },
   { name: '独創性', note: '独自の視点や表現の工夫が見られるか' },
@@ -116,7 +115,7 @@ export default function StaffPage() {
                 <td>
                   <b>コメント</b>
                 </td>
-                <td>各投稿への所感を審査シートのコメント欄に記入します。</td>
+                <td>各投稿への所感を審査ページのコメント欄に記入します。</td>
                 <td className="mono">—</td>
               </tr>
             </tbody>

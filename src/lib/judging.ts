@@ -40,6 +40,8 @@ export interface ResultRow {
   atId: string
   categories: string[]
   scores: ScoreSet
+  /** 審査員が記入したコメント（旧形式のCSVでは空文字） */
+  comment: string
 }
 
 const toScore = (v: string | undefined): number | null => {
@@ -106,6 +108,7 @@ export function parseResultCsv(text: string): ResultRow[] {
         composition: toScore(r['構図']),
         originality: toScore(r['独創性']),
       },
+      comment: r['コメント'] ?? '',
     })
   }
   return out
@@ -144,6 +147,8 @@ export interface CombinedEntry {
   judgeCount: number
   /** 合計 ÷ 採点した審査員の人数（小数1桁まで。未採点の場合は null） */
   totalAvg: number | null
+  /** コメントを記入した審査員とコメント本文（記入があるもののみ） */
+  comments: { judge: string; comment: string }[]
 }
 
 const round1 = (n: number) => Math.round(n * 10) / 10
@@ -188,6 +193,9 @@ export function combineResults(rows: ResultRow[]): CombinedEntry[] {
       totalSum,
       judgeCount,
       totalAvg: judgeCount > 0 ? round1(totalSum / judgeCount) : null,
+      comments: group
+        .filter((g) => g.comment.trim() !== '')
+        .map((g) => ({ judge: g.judge, comment: g.comment })),
     })
   }
   return combined

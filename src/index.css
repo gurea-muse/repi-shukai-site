@@ -524,6 +524,18 @@ footer .copy b { color: var(--foreground); font-weight: 500; }
   font-family: var(--font-jp); font-size: 0.92rem; padding: 0.3rem 0.4rem; cursor: pointer;
 }
 .score-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.judge-table-scoring { min-width: 860px; }
+.comment-input {
+  width: 100%; min-width: 11rem; min-height: 2.4rem;
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--background); color: var(--foreground);
+  font-family: var(--font-jp); font-size: 0.9rem; padding: 0.35rem 0.6rem;
+}
+.comment-input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.judge-comment-row td { padding-top: 0; border-bottom: 1px solid var(--border); }
+.judge-comment { font-size: 0.85rem; color: var(--muted-fg); line-height: 1.8; }
+.judge-comment + .judge-comment { margin-top: 0.25rem; }
+.judge-comment-judge { font-weight: 700; color: var(--foreground); }
 .judge-actions {
   display: flex; justify-content: flex-end; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.6rem;
 }

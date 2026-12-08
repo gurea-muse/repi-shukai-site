@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react'
+import { Fragment, useEffect, useMemo, useRef, useState } from 'react'
 import type { ChangeEvent } from 'react'
 import {
   ArrowDown,
@@ -27,6 +27,7 @@ import type { Entry, ResultRow, ScoreSet, SortDir, SortKey } from '../lib/judgin
 const LS_JUDGE_NAME = 'repi-judging-judge-name'
 const LS_ENTRIES = 'repi-judging-entries'
 const LS_SCORES = 'repi-judging-scores'
+const LS_COMMENTS = 'repi-judging-comments'
 const LS_RESULTS = 'repi-judging-results'
 
 function loadJson<T>(key: string, fallback: T): T {
@@ -38,7 +39,7 @@ function loadJson<T>(key: string, fallback: T): T {
   }
 }
 
-const RESULT_HEADERS = ['審査員名', '投稿URL', 'ユーザー名', '@ID', 'カテゴリー', '魅力', '構図', '独創性']
+const RESULT_HEADERS = ['審査員名', '投稿URL', 'ユーザー名', '@ID', 'カテゴリー', '魅力', '構図', '独創性', 'コメント']
 
 function CategoryTabs({
   categories,
@@ -86,6 +87,7 @@ export default function Judging() {
   const [judgeName, setJudgeName] = useState(() => localStorage.getItem(LS_JUDGE_NAME) ?? '')
   const [entries, setEntries] = useState<Entry[]>(() => loadJson(LS_ENTRIES, []))
   const [scores, setScores] = useState<Record<string, ScoreSet>>(() => loadJson(LS_SCORES, {}))
+  const [comments, setComments] = useState<Record<string, string>>(() => loadJson(LS_COMMENTS, {}))
   const [resultRows, setResultRows] = useState<ResultRow[]>(() => loadJson(LS_RESULTS, []))
   const [category, setCategory] = useState('すべて')
   const [resultCategory, setResultCategory] = useState('すべて')
@@ -105,6 +107,9 @@ export default function Judging() {
   useEffect(() => {
     localStorage.setItem(LS_SCORES, JSON.stringify(scores))
   }, [scores])
+  useEffect(() => {
+    localStorage.setItem(LS_COMMENTS, JSON.stringify(comments))
+  }, [comments])
   useEffect(() => {
     localStorage.setItem(LS_RESULTS, JSON.stringify(resultRows))
   }, [resultRows])
@@ -181,6 +186,7 @@ export default function Judging() {
         en.atId,
         en.categories.join(' / '),
         ...CRITERIA_KEYS.map((k) => (s[k] === null ? '' : String(s[k]))),
+        comments[en.url] ?? '',
       ]
     })
     const name = judgeName.trim() ? `-${judgeName.trim()}` : ''
@@ -219,10 +225,12 @@ export default function Judging() {
     localStorage.removeItem(LS_JUDGE_NAME)
     localStorage.removeItem(LS_ENTRIES)
     localStorage.removeItem(LS_SCORES)
+    localStorage.removeItem(LS_COMMENTS)
     localStorage.removeItem(LS_RESULTS)
     setJudgeName('')
     setEntries([])
     setScores({})
+    setComments({})
     setResultRows([])
     setCategory('すべて')
     setResultCategory('すべて')
@@ -248,6 +256,7 @@ export default function Judging() {
         <p className="judge-note">
           各項目は、採点した全審査員の合計点を大きく、平均点を括弧内に小さく表示しています。
           平均点は、その項目を採点した審査員の人数で割った値です。「合計」欄の平均点は、合計点をその投稿を採点した審査員の人数で割った値です。
+          コメントが記入されている投稿には、行の下に審査員名とコメントを表示しています。
         </p>
         <CategoryTabs categories={resultCategories} active={resultCategory} onChange={setResultCategory} />
         {visibleCombined.length === 0 ? (
@@ -297,7 +306,8 @@ export default function Judging() {
               </thead>
               <tbody>
                 {visibleCombined.map((c) => (
-                  <tr key={c.url}>
+                  <Fragment key={c.url}>
+                  <tr>
                     <td>
                       <b>{c.userName}</b>
                       {c.atId && <span className="judge-atid">{c.atId}</span>}
@@ -328,6 +338,21 @@ export default function Judging() {
                       )}
                     </td>
                   </tr>
+                  {c.comments.length > 0 && (
+                    <tr className="judge-comment-row">
+                      <td colSpan={6}>
+                        {c.comments.map((cm, i) => (
+                          <p key={i} className="judge-comment">
+                            <span className="judge-comment-judge">
+                              {cm.judge ? `${cm.judge}：` : ''}
+                            </span>
+                            {cm.comment}
+                          </p>
+                        ))}
+                      </td>
+                    </tr>
+                  )}
+                  </Fragment>
                 ))}
               </tbody>
             </table>
@@ -397,7 +422,7 @@ export default function Judging() {
             全{entries.length}件中 {visibleEntries.length}件を表示 ・ 採点済み {scoredCount}件
           </p>
           <div className="judge-table-wrap">
-            <table className="judge-table">
+            <table className="judge-table judge-table-scoring">
               <thead>
                 <tr>
                   <th scope="col">ユーザー名</th>
@@ -407,6 +432,7 @@ export default function Judging() {
                       {CRITERION_LABELS[k]}
                     </th>
                   ))}
+                  <th scope="col">コメント</th>
                 </tr>
               </thead>
               <tbody>
@@ -447,6 +473,19 @@ export default function Judging() {
                           </select>
                         </td>
                       ))}
+                      <td>
+                        <input
+                          type="text"
+                          className="comment-input"
+                          aria-label={`${en.userName} のコメント`}
+                          value={comments[en.url] ?? ''}
+                          onChange={(e) =>
+                            setComments((prev) => ({ ...prev, [en.url]: e.target.value }))
+                          }
+                          placeholder="コメントを入力"
+                          autoComplete="off"
+                        />
+                      </td>
                     </tr>
                   )
                 })}
@@ -479,7 +518,7 @@ export default function Judging() {
       <div className="judge-reset">
         <h4 className="judge-reset-title">審査データのリセット</h4>
         <p className="judge-reset-note">
-          取り込んだ応募一覧、採点内容、審査員名、取り込んだ結果CSVをすべて消去し、初期状態に戻します。この操作は取り消せません。
+          取り込んだ応募一覧、採点内容、コメント、審査員名、取り込んだ結果CSVをすべて消去し、初期状態に戻します。この操作は取り消せません。
         </p>
         {resetArmed ? (
           <div className="judge-reset-btns">
