@@ -528,6 +528,15 @@ footer .copy b { color: var(--foreground); font-weight: 500; }
   display: flex; justify-content: flex-end; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.6rem;
 }
 .judge-actions-note { margin-top: 0.7rem; text-align: right; font-size: 0.8rem; color: var(--muted-fg); }
+.judge-reset { margin-top: 3.2rem; border-top: 1px solid var(--border-strong); padding-top: 1.4rem; }
+.judge-reset-title { font-size: 1rem; font-weight: 700; letter-spacing: 0.03em; }
+.judge-reset-note { margin-top: 0.6rem; font-size: 0.85rem; color: var(--muted-fg); line-height: 1.9; max-width: 46rem; }
+.judge-reset-btns { display: flex; align-items: center; gap: 0.7rem; flex-wrap: wrap; margin-top: 1rem; }
+.judge-reset-btns .btn { border-color: var(--border-strong); background: transparent; color: var(--foreground); margin-top: 0; }
+.judge-reset-btns .btn:hover { border-color: var(--foreground); }
+.judge-reset-btns .btn-danger { background: var(--accent); border-color: var(--accent); color: #fff; }
+.judge-reset-btns .btn-danger:hover { border-color: var(--accent); opacity: 0.88; }
+.judge-reset-confirm-label { font-size: 0.9rem; font-weight: 700; color: var(--accent); }
 .judge-back { border-color: var(--border-strong); background: transparent; margin-top: 0; }
 .judge-back:hover { border-color: var(--foreground); }
 .judge-view-title { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.03em; margin-top: 1.2rem; }

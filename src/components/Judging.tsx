@@ -7,6 +7,7 @@ import {
   Download,
   ExternalLink,
   FileUp,
+  RotateCcw,
   Trophy,
 } from 'lucide-react'
 import { downloadTextFile, toCsv } from '../lib/csv'
@@ -92,6 +93,8 @@ export default function Judging() {
   const [sort, setSort] = useState<{ key: SortKey; dir: SortDir } | null>(null)
   const entriesFileRef = useRef<HTMLInputElement>(null)
   const resultsFileRef = useRef<HTMLInputElement>(null)
+  const [resetArmed, setResetArmed] = useState(false)
+  const resetTimerRef = useRef<number | null>(null)
 
   useEffect(() => {
     localStorage.setItem(LS_JUDGE_NAME, judgeName)
@@ -183,6 +186,48 @@ export default function Judging() {
     const name = judgeName.trim() ? `-${judgeName.trim()}` : ''
     downloadTextFile(`repi-photocon-result${name}.csv`, toCsv(RESULT_HEADERS, rows))
     setNotice('採点結果CSVを出力しました。')
+  }
+
+  function clearResetTimer() {
+    if (resetTimerRef.current !== null) {
+      window.clearTimeout(resetTimerRef.current)
+      resetTimerRef.current = null
+    }
+  }
+
+  /* 確認状態は数秒で自動的に解除します */
+  function armReset() {
+    clearResetTimer()
+    setResetArmed(true)
+    resetTimerRef.current = window.setTimeout(() => {
+      setResetArmed(false)
+      resetTimerRef.current = null
+    }, 5000)
+  }
+
+  function cancelReset() {
+    clearResetTimer()
+    setResetArmed(false)
+  }
+
+  useEffect(() => clearResetTimer, [])
+
+  /* 審査に関するブラウザ内データをすべて消去し、初期状態に戻します */
+  function resetAll() {
+    clearResetTimer()
+    setResetArmed(false)
+    localStorage.removeItem(LS_JUDGE_NAME)
+    localStorage.removeItem(LS_ENTRIES)
+    localStorage.removeItem(LS_SCORES)
+    localStorage.removeItem(LS_RESULTS)
+    setJudgeName('')
+    setEntries([])
+    setScores({})
+    setResultRows([])
+    setCategory('すべて')
+    setResultCategory('すべて')
+    setSort(null)
+    setNotice('審査データをすべてリセットしました。')
   }
 
   function toggleSort(key: SortKey) {
@@ -430,6 +475,30 @@ export default function Judging() {
           「総合結果」は、結果CSVを取り込むと押せるようになります。
         </p>
       )}
+
+      <div className="judge-reset">
+        <h4 className="judge-reset-title">審査データのリセット</h4>
+        <p className="judge-reset-note">
+          取り込んだ応募一覧、採点内容、審査員名、取り込んだ結果CSVをすべて消去し、初期状態に戻します。この操作は取り消せません。
+        </p>
+        {resetArmed ? (
+          <div className="judge-reset-btns">
+            <span className="judge-reset-confirm-label">本当にリセットしますか？</span>
+            <button type="button" className="btn btn-danger" onClick={resetAll}>
+              リセットする
+            </button>
+            <button type="button" className="btn" onClick={cancelReset}>
+              キャンセル
+            </button>
+          </div>
+        ) : (
+          <div className="judge-reset-btns">
+            <button type="button" className="btn judge-reset-btn" onClick={armReset}>
+              <RotateCcw className="icon" aria-hidden="true" /> オールリセット
+            </button>
+          </div>
+        )}
+      </div>
     </div>
   )
 }
