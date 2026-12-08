@@ -453,3 +453,94 @@ footer .copy b { color: var(--foreground); font-weight: 500; }
   font-weight: 700; color: var(--foreground); letter-spacing: 0.04em; margin-bottom: 0.5rem;
 }
 .staff-note-title .icon { color: var(--accent); }
+
+/* ---------- JUDGING（フォトコン審査ページ） ---------- */
+.judge { font-family: var(--font-jp); }
+.judge-controls {
+  display: flex; flex-wrap: wrap; gap: 1rem 1.6rem; align-items: flex-end;
+  border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border);
+  padding: 1.1rem 0.2rem 1.2rem;
+}
+.judge-field { display: flex; flex-direction: column; gap: 0.5rem; }
+.judge-field label {
+  font-family: var(--font-mono); font-size: 0.66rem; letter-spacing: 0.24em; color: var(--muted-fg);
+}
+.judge-field input {
+  box-sizing: border-box; min-width: 14rem; min-height: 2.9rem;
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--background); color: var(--foreground);
+  font-family: var(--font-jp); font-size: 0.95rem; padding: 0.6rem 0.8rem;
+}
+.judge-field input:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.judge-file-btns { display: flex; flex-wrap: wrap; gap: 0.7rem; }
+.judge-file-btns .btn, .judge-actions .btn { border-color: var(--border-strong); background: transparent; color: var(--foreground); margin-top: 0; }
+.judge-file-btns .btn:hover, .judge-actions .btn:hover { border-color: var(--foreground); }
+.judge-actions .btn-primary { background: var(--foreground); color: #fff; border-color: var(--foreground); }
+.judge-actions .btn-primary:hover { background: var(--accent); border-color: var(--accent); }
+.judge-actions .btn:disabled { opacity: 0.38; cursor: not-allowed; }
+.judge-actions .btn:disabled:hover { border-color: var(--border-strong); background: transparent; color: var(--foreground); }
+.judge-actions .btn-primary:disabled:hover { background: var(--foreground); color: #fff; }
+.judge-note { margin-top: 1rem; font-size: 0.88rem; color: var(--muted-fg); line-height: 1.9; max-width: 46rem; }
+.judge-notice {
+  margin-top: 1rem; font-size: 0.88rem; color: var(--foreground);
+  border-left: 2px solid var(--accent); padding-left: 0.7rem; line-height: 1.8;
+}
+.judge-empty {
+  margin-top: 1.4rem; font-size: 0.9rem; color: var(--muted-fg); line-height: 1.9;
+  border: 1px dashed var(--border-strong); border-radius: var(--radius); padding: 1.2rem 1.3rem;
+}
+.judge-tabs { display: flex; flex-wrap: wrap; gap: 0.55rem; margin-top: 1.6rem; }
+.judge-tab {
+  font-family: var(--font-jp); font-size: 0.85rem; letter-spacing: 0.03em;
+  border: 1px solid var(--border-strong); border-radius: 999px;
+  background: transparent; color: var(--foreground);
+  padding: 0.45rem 1.05rem; min-height: 2.3rem; cursor: pointer;
+}
+.judge-tab:hover { border-color: var(--foreground); }
+.judge-tab.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
+.judge-count { margin-top: 0.9rem; font-family: var(--font-mono); font-size: 0.74rem; letter-spacing: 0.12em; color: var(--muted-fg); }
+.judge-table-wrap { overflow-x: auto; margin-top: 0.6rem; }
+.judge-table { width: 100%; border-collapse: collapse; font-size: 0.93rem; min-width: 620px; }
+.judge-table th, .judge-table td { text-align: left; padding: 0.8rem 0.4rem; border-bottom: 1px solid var(--border); vertical-align: middle; }
+.judge-table thead th {
+  border-top: 1px solid var(--border-strong); border-bottom: 1px solid var(--border-strong);
+  font-family: var(--font-mono); font-weight: 500; font-size: 0.7rem; letter-spacing: 0.22em; color: var(--muted-fg); white-space: nowrap;
+}
+.judge-table .judge-num { text-align: center; }
+.judge-table td b { font-weight: 700; }
+.judge-atid { display: block; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted-fg); margin-top: 0.2rem; }
+.url-copy-btn {
+  display: inline-flex; align-items: center; gap: 0.45rem;
+  font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em;
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: transparent; color: var(--foreground);
+  padding: 0.45rem 0.8rem; min-height: 2.2rem; cursor: pointer; white-space: nowrap;
+}
+.url-copy-btn:hover { border-color: var(--foreground); }
+.url-copy-btn.is-copied { background: var(--accent); border-color: var(--accent); color: #fff; }
+.score-select {
+  min-height: 2.4rem; min-width: 5.2rem; text-align: center;
+  border: 1px solid var(--border-strong); border-radius: var(--radius);
+  background: var(--background); color: var(--foreground);
+  font-family: var(--font-jp); font-size: 0.92rem; padding: 0.3rem 0.4rem; cursor: pointer;
+}
+.score-select:focus { outline: 2px solid var(--accent); outline-offset: 1px; }
+.judge-actions {
+  display: flex; justify-content: flex-end; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.6rem;
+}
+.judge-actions-note { margin-top: 0.7rem; text-align: right; font-size: 0.8rem; color: var(--muted-fg); }
+.judge-back { border-color: var(--border-strong); background: transparent; margin-top: 0; }
+.judge-back:hover { border-color: var(--foreground); }
+.judge-view-title { font-size: 1.35rem; font-weight: 700; letter-spacing: 0.03em; margin-top: 1.2rem; }
+.sort-btn {
+  display: inline-flex; align-items: center; gap: 0.3rem;
+  font: inherit; letter-spacing: inherit; color: inherit;
+  background: none; border: none; padding: 0.2rem; cursor: pointer; min-height: 2rem;
+}
+.sort-btn:hover { color: var(--foreground); }
+.sort-btn.is-active { color: var(--accent); }
+.sort-btn .icon { width: 0.85rem; height: 0.85rem; }
+.judge-table-results td.judge-num { line-height: 1.25; }
+.sum-num { display: block; font-size: 1.45rem; font-weight: 700; font-family: var(--font-lat); }
+.avg-num { display: block; font-size: 0.78rem; color: var(--muted-fg); font-family: var(--font-mono); margin-top: 0.15rem; }
+.sum-none { color: var(--muted-fg); }
