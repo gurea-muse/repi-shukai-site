@@ -12,6 +12,16 @@ D案（works風・Discography Archive）の1ファイルHTMLを、Vite + React +
 - 変更場所: `src/config.ts` の `SITE_PASSWORD`（1か所だけ）
 - 正解後は同じタブの `sessionStorage` に記録され、再訪時は再入力不要になる
 
+## スタッフ専用ページ（フォトコン審査用）
+
+- 場所: サイトの `/staff-repi/`（表側のページからはリンクしていない隠しページ、`noindex` 指定あり）
+- 合言葉: **`repi-staff-2026`**（本体とは別。変更場所は `src/config.ts` の `STAFF_PASSWORD`）
+- 内容: レピちゃんフォトコンの審査の流れ・審査基準（4項目×1〜5点＋コメント）・リンク集
+- 審査シート（Google Sheets）の URL は未確定で「準備中」表示。決まったら `src/config.ts` の
+  `JUDGING_SHEET_URL` に入力するとリンク化される
+- 審査データ自体は共有シートで管理し、このページは案内用の拠点という位置づけ
+- ※本体の門と同様、目隠しであり本物のセキュリティではない（公開リポジトリのため）
+
 ## 起動・ビルド
 
 ```bash

@@ -11,6 +11,31 @@ export const SITE_PASSWORD = 'repi2026'
 /** sessionStorage に「開錠済み」を記録するキー */
 export const GATE_SESSION_KEY = 'repi-gate-unlocked'
 
+/**
+ * スタッフ専用ページ（/staff-repi/）の合言葉。
+ * 変更する場合はここだけを変えれば OK。
+ * ※サイト本体の合言葉とは別の値にすること。
+ * ※これも目隠しであって本物のセキュリティではない（平文でコード内に含まれる）。
+ */
+export const STAFF_PASSWORD = 'repi-staff-2026'
+
+/** スタッフページ用 sessionStorage キー */
+export const STAFF_GATE_SESSION_KEY = 'repi-staff-gate-unlocked'
+
+/** レピちゃんフォトコンの応募ハッシュタグ */
+export const PHOTO_CONTEST_HASHTAG = '#レピちゃんフォトコン'
+
+/** X ハッシュタグ検索（応募投稿の収集用） */
+export const PHOTO_CONTEST_X_SEARCH_URL =
+  'https://x.com/search?q=%23%E3%83%AC%E3%83%94%E3%81%A1%E3%82%83%E3%82%93%E3%83%95%E3%82%A9%E3%83%88%E3%82%B3%E3%83%B3'
+
+/**
+ * フォトコン審査シート（Google Sheets）の URL。
+ * 未確定のため空欄。URL が決まったらここに入力すると、
+ * スタッフページのリンク集が自動でリンク化される。
+ */
+export const JUDGING_SHEET_URL = ''
+
 /** 集会のルール */
 export const GATHERING = {
   /** 毎月第2土曜日 */

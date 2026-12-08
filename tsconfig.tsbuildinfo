@@ -1,1 +1,1 @@
-{"root":["./src/config.ts","./src/content.ts","./src/main.tsx","./src/components/Gate.tsx","./src/components/Site.tsx","./src/lib/dates.ts","./vite.config.ts"],"version":"5.9.3"}
+{"root":["./src/config.ts","./src/content.ts","./src/main.tsx","./src/staff.tsx","./src/components/Gate.tsx","./src/components/Site.tsx","./src/components/StaffGate.tsx","./src/components/StaffPage.tsx","./src/lib/dates.ts","./vite.config.ts"],"version":"5.9.3"}
