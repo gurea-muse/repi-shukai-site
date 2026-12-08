@@ -509,15 +509,14 @@ footer .copy b { color: var(--foreground); font-weight: 500; }
 .judge-table .judge-num { text-align: center; }
 .judge-table td b { font-weight: 700; }
 .judge-atid { display: block; font-family: var(--font-mono); font-size: 0.74rem; color: var(--muted-fg); margin-top: 0.2rem; }
-.url-copy-btn {
+.url-open-btn {
   display: inline-flex; align-items: center; gap: 0.45rem;
   font-family: var(--font-mono); font-size: 0.76rem; letter-spacing: 0.06em;
   border: 1px solid var(--border-strong); border-radius: var(--radius);
-  background: transparent; color: var(--foreground);
+  background: transparent; color: var(--foreground); text-decoration: none;
   padding: 0.45rem 0.8rem; min-height: 2.2rem; cursor: pointer; white-space: nowrap;
 }
-.url-copy-btn:hover { border-color: var(--foreground); }
-.url-copy-btn.is-copied { background: var(--accent); border-color: var(--accent); color: #fff; }
+.url-open-btn:hover { border-color: var(--foreground); }
 .score-select {
   min-height: 2.4rem; min-width: 5.2rem; text-align: center;
   border: 1px solid var(--border-strong); border-radius: var(--radius);

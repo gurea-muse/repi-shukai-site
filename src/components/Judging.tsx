@@ -4,9 +4,8 @@ import {
   ArrowDown,
   ArrowLeft,
   ArrowUp,
-  Check,
-  Copy,
   Download,
+  ExternalLink,
   FileUp,
   Trophy,
 } from 'lucide-react'
@@ -67,24 +66,17 @@ function CategoryTabs({
   )
 }
 
-function UrlCopyButton({ copied, onCopy }: { copied: boolean; onCopy: () => void }) {
+function UrlOpenButton({ url }: { url: string }) {
   return (
-    <button
-      type="button"
-      className={`url-copy-btn${copied ? ' is-copied' : ''}`}
-      onClick={onCopy}
-      aria-label="投稿URLをコピー"
+    <a
+      className="url-open-btn"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="投稿を新しいタブで開く"
     >
-      {copied ? (
-        <>
-          <Check className="icon" aria-hidden="true" /> コピー済み
-        </>
-      ) : (
-        <>
-          <Copy className="icon" aria-hidden="true" /> 投稿URL
-        </>
-      )}
-    </button>
+      <ExternalLink className="icon" aria-hidden="true" /> 投稿URL
+    </a>
   )
 }
 
@@ -96,12 +88,10 @@ export default function Judging() {
   const [resultRows, setResultRows] = useState<ResultRow[]>(() => loadJson(LS_RESULTS, []))
   const [category, setCategory] = useState('すべて')
   const [resultCategory, setResultCategory] = useState('すべて')
-  const [copiedUrl, setCopiedUrl] = useState<string | null>(null)
   const [notice, setNotice] = useState('')
   const [sort, setSort] = useState<{ key: SortKey; dir: SortDir } | null>(null)
   const entriesFileRef = useRef<HTMLInputElement>(null)
   const resultsFileRef = useRef<HTMLInputElement>(null)
-  const copyTimer = useRef<number | undefined>(undefined)
 
   useEffect(() => {
     localStorage.setItem(LS_JUDGE_NAME, judgeName)
@@ -141,22 +131,6 @@ export default function Judging() {
     const sign = sort.dir === 'asc' ? 1 : -1
     return [...filtered].sort((a, b) => sign * (sortValue(a, sort.key) - sortValue(b, sort.key)))
   }, [combined, resultCategory, sort])
-
-  async function copyUrl(url: string) {
-    try {
-      await navigator.clipboard.writeText(url)
-    } catch {
-      const ta = document.createElement('textarea')
-      ta.value = url
-      document.body.appendChild(ta)
-      ta.select()
-      document.execCommand('copy')
-      ta.remove()
-    }
-    setCopiedUrl(url)
-    window.clearTimeout(copyTimer.current)
-    copyTimer.current = window.setTimeout(() => setCopiedUrl(null), 1600)
-  }
 
   async function onEntriesFile(e: ChangeEvent<HTMLInputElement>) {
     const file = e.target.files?.[0]
@@ -284,7 +258,7 @@ export default function Judging() {
                       {c.atId && <span className="judge-atid">{c.atId}</span>}
                     </td>
                     <td>
-                      <UrlCopyButton copied={copiedUrl === c.url} onCopy={() => copyUrl(c.url)} />
+                      <UrlOpenButton url={c.url} />
                     </td>
                     {CRITERIA_KEYS.map((k) => (
                       <td key={k} className="judge-num">
@@ -400,10 +374,7 @@ export default function Judging() {
                         {en.atId && <span className="judge-atid">{en.atId}</span>}
                       </td>
                       <td>
-                        <UrlCopyButton
-                          copied={copiedUrl === en.url}
-                          onCopy={() => copyUrl(en.url)}
-                        />
+                        <UrlOpenButton url={en.url} />
                       </td>
                       {CRITERIA_KEYS.map((k) => (
                         <td key={k} className="judge-num">
