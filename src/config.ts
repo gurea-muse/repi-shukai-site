@@ -6,7 +6,7 @@
  *   パスワードはブラウザに届くコードの中に平文で入っているため、
  *   ソースを見れば誰でも分かってしまう。公開するときは外すこと。
  */
-export const SITE_PASSWORD = 'repi2026'
+export const SITE_PASSWORD = 'sabernelo'
 
 /** sessionStorage に「開錠済み」を記録するキー */
 export const GATE_SESSION_KEY = 'repi-gate-unlocked'
@@ -17,7 +17,7 @@ export const GATE_SESSION_KEY = 'repi-gate-unlocked'
  * ※サイト本体の合言葉とは別の値にすること。
  * ※これも目隠しであって本物のセキュリティではない（平文でコード内に含まれる）。
  */
-export const STAFF_PASSWORD = 'repi-staff-2026'
+export const STAFF_PASSWORD = 'sabernelo'
 
 /** スタッフページ用 sessionStorage キー */
 export const STAFF_GATE_SESSION_KEY = 'repi-staff-gate-unlocked'
