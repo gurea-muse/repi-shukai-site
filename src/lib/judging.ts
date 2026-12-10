@@ -3,6 +3,7 @@
  * データはすべて CSV の取り込みとブラウザ内保存（localStorage）で扱い、
  * リポジトリには含めない。
  */
+import { PHOTO_CONTEST_ROUND_LABEL } from '../config'
 import { parseCsv } from './csv'
 
 /** 審査項目（3項目のみ。テーマ適合は対象外） */
@@ -42,6 +43,19 @@ export interface ResultRow {
   scores: ScoreSet
   /** 審査員が記入したコメント（旧形式のCSVでは空文字） */
   comment: string
+}
+
+/**
+ * 審査結果CSVのダウンロードファイル名を作る。
+ * 審査員名の前後の空白を取り除き、ファイル名に使えない文字・制御文字と
+ * 末尾のドット／半角スペースだけを除去する。CSV内の審査員名は変更しない。
+ */
+export function resultCsvFilename(judgeName: string): string {
+  const sanitizedName = judgeName
+    .trim()
+    .replace(/[\\/:*?"<>|\u0000-\u001F\u007F-\u009F]/g, '')
+    .replace(/[. ]+$/, '')
+  return `${PHOTO_CONTEST_ROUND_LABEL}_${sanitizedName || '審査員名未入力'}.csv`
 }
 
 const toScore = (v: string | undefined): number | null => {

@@ -22,6 +22,9 @@ export const STAFF_PASSWORD = 'repi-staff-2026'
 /** スタッフページ用 sessionStorage キー */
 export const STAFF_GATE_SESSION_KEY = 'repi-staff-gate-unlocked'
 
+/** レピちゃんフォトコンの開催回（審査結果CSVのファイル名に使う） */
+export const PHOTO_CONTEST_ROUND_LABEL = '第1回'
+
 /** レピちゃんフォトコンの応募ハッシュタグ */
 export const PHOTO_CONTEST_HASHTAG = '#レピちゃんフォトコン'
 

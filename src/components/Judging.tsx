@@ -19,6 +19,7 @@ import {
   emptyScoreSet,
   parseEntriesCsv,
   parseResultCsv,
+  resultCsvFilename,
   sortValue,
 } from '../lib/judging'
 import type { Entry, ResultRow, ScoreSet, SortDir, SortKey } from '../lib/judging'
@@ -189,8 +190,7 @@ export default function Judging() {
         comments[en.url] ?? '',
       ]
     })
-    const name = judgeName.trim() ? `-${judgeName.trim()}` : ''
-    downloadTextFile(`repi-photocon-result${name}.csv`, toCsv(RESULT_HEADERS, rows))
+    downloadTextFile(resultCsvFilename(judgeName), toCsv(RESULT_HEADERS, rows))
     setNotice('採点結果CSVを出力しました。')
   }
 
